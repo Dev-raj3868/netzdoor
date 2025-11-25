@@ -25,19 +25,19 @@ const Contact = () => {
     {
       icon: <Mail className="h-6 w-6" />,
       title: "Email Us",
-      details: "hello@netzdoor.com",
+      details: "helpnetzdoor@gmail.com",
       subtitle: "We'll respond within 24 hours"
     },
     {
       icon: <Phone className="h-6 w-6" />,
       title: "Call Us",
-      details: "+1 (555) 123-4567",
-      subtitle: "Mon-Fri 9AM-6PM EST"
+      details: "+91-6396038900",
+      subtitle: "Mon-Fri 9AM-6PM IST"
     },
     {
       icon: <MapPin className="h-6 w-6" />,
       title: "Visit Us",
-      details: "123 Tech Street, Digital City",
+      details: "Gautam Bhudh Nagar, Greater Noida, Uttar Pradesh-201312",
       subtitle: "Schedule an appointment"
     },
     {
@@ -63,12 +63,25 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
+    // Create mailto link with form data
+    const subject = encodeURIComponent(`New Contact Form Submission from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\n` +
+      `Email: ${formData.email}\n` +
+      `Phone: ${formData.phone}\n` +
+      `Company: ${formData.company}\n` +
+      `Service: ${formData.service}\n` +
+      `Message: ${formData.message}`
+    );
+    
+    // Open email client
+    window.location.href = `mailto:helpnetzdoor@gmail.com?subject=${subject}&body=${body}`;
+    
     setTimeout(() => {
       setIsSubmitting(false);
       toast({
-        title: "Message Sent!",
-        description: "Thank you for contacting us. We'll get back to you soon.",
+        title: "Opening Email Client",
+        description: "Your default email client will open with the message ready to send.",
       });
       setFormData({
         name: '',
@@ -78,7 +91,7 @@ const Contact = () => {
         service: '',
         message: ''
       });
-    }, 2000);
+    }, 1000);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
