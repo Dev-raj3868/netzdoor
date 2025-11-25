@@ -91,15 +91,15 @@ const Footer = () => {
             <div className="space-y-3 text-gray-400 text-sm">
               <div className="flex items-center space-x-2">
                 <Mail className="h-4 w-4" />
-                <span>hello@netzdoor.com</span>
+                <span>helpnetzdoor@gmail.com</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Phone className="h-4 w-4" />
-                <span>+1 (555) 123-4567</span>
+                <span>+91-6396038900</span>
               </div>
               <div className="flex items-center space-x-2">
                 <MapPin className="h-4 w-4" />
-                <span>123 Web Street, Digital City, DC 12345</span>
+                <span>Gautam Bhudh Nagar, Greater Noida, Uttar Pradesh-201312</span>
               </div>
             </div>
           </div>
